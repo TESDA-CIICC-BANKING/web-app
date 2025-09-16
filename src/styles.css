@@ -1,1 +1,23 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: all;
+}
+
+html[data-theme='light'] ngx-charts-pie-grid text,
+html[data-theme='light'] ngx-charts-pie-chart text {
+  fill: #000 !important;
+  font-weight: 600;
+}
+
+html[data-theme='dark'] ngx-charts-pie-grid text,
+html[data-theme='dark'] ngx-charts-pie-chart text,
+html[data-theme='black'] ngx-charts-pie-grid text,
+html[data-theme='black'] ngx-charts-pie-chart text,
+html[data-theme='night'] ngx-charts-pie-grid text,
+html[data-theme='night'] ngx-charts-pie-chart text,
+html[data-theme='dracula'] ngx-charts-pie-grid text,
+html[data-theme='dracula'] ngx-charts-pie-chart text {
+  fill: #fff !important;
+  font-weight: 600;
+}

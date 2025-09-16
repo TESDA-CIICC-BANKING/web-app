@@ -1,0 +1,69 @@
+<div class="drawer lg:drawer-open">
+  <input id="my-drawer-3" type="checkbox" class="drawer-toggle" />
+  <div class="drawer-content flex flex-col">
+    <div
+      class="flex flex-row gap-2 items-center pt-2 bg-base-300 p-4 border-b border-base-content/20"
+    >
+      <div class="flex-none lg:hidden">
+        <label for="my-drawer-3" aria-label="open sidebar" class="btn btn-square">
+          <ng-icon name="heroBars3" class="text-xl" />
+        </label>
+      </div>
+      <div class="flex-none hidden lg:block">
+        <!-- <p class="text-lg font-bold">Welcome back, {{ user?.complete_name }}</p> -->
+      </div>
+      <div class="flex-1"></div>
+      <div class="flex-none">
+        <select
+          class="select select-bordered bg-base-300 shadow"
+          (change)="onThemeChange($event)"
+          [(ngModel)]="currentTheme"
+        >
+          <option *ngFor="let theme of daisyThemes" [value]="theme" [attr.data-set-theme]="theme">
+            {{ theme | titlecase }}
+          </option>
+        </select>
+      </div>
+      <div class="flex-none">
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-square bg-base-300 shadow">
+            <ng-icon name="heroUser" class="text-xl" />
+          </div>
+          <ul
+            tabindex="0"
+            class="menu menu-sm dropdown-content bg-base-300 rounded-box z-1 mt-1 w-32 p-2 outline-1 outline-accent"
+          >
+            <li>
+              <a routerLink="/profile">Profile</a>
+            </li>
+            <li><a routerLink="/settings">Settings</a></li>
+            <!-- <li><button (click)="onSignOut()">Logout</button></li> -->
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="p-4">
+      <router-outlet />
+    </div>
+  </div>
+  <div class="drawer-side">
+    <label for="my-drawer-3" aria-label="close sidebar" class="drawer-overlay"></label>
+    <ul
+      class="menu menu-lg bg-base-300 border-r border-base-content/20 text-base-content min-h-full w-72 px-4 gap-1"
+    >
+      <div class="flex items-center justify-center border-b border-base-content/20">
+        <img class="w-3/4" src="/assets/ciicc-logo.png" />
+      </div>
+      <ng-container *ngIf="user">
+        <ng-container *ngFor="let item of navItems">
+          <li *ngIf="item.roles.includes(user.account_type)">
+            <a [routerLink]="item.path" routerLinkActive="bg-base-100 text-base-content">
+              <ng-icon [name]="item.icon"></ng-icon>
+              {{ item.label }}
+            </a>
+          </li>
+        </ng-container>
+      </ng-container>
+    </ul>
+  </div>
+</div>
