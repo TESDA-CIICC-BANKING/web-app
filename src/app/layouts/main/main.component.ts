@@ -9,17 +9,15 @@ import {
   heroUser,
   heroBars3,
   heroHome,
-  heroIdentification,
-  heroMoon,
-  heroSun,
+  heroUsers,
   heroDocumentText,
-  heroUserGroup,
   heroChartBar,
-  heroChevronDown,
-  heroChevronRight,
   heroUserCircle,
-  heroCalendarDateRange,
-  heroMapPin,
+  heroClipboardDocument,
+  heroCreditCard,
+  heroBanknotes,
+  heroDocumentCurrencyDollar,
+  heroArchiveBoxArrowDown,
 } from '@ng-icons/heroicons/outline';
 
 @Component({
@@ -32,17 +30,15 @@ import {
       heroUser,
       heroBars3,
       heroHome,
-      heroIdentification,
-      heroMoon,
-      heroSun,
+      heroUsers,
       heroDocumentText,
-      heroUserGroup,
       heroChartBar,
-      heroChevronDown,
-      heroChevronRight,
       heroUserCircle,
-      heroCalendarDateRange,
-      heroMapPin,
+      heroClipboardDocument,
+      heroCreditCard,
+      heroBanknotes,
+      heroDocumentCurrencyDollar,
+      heroArchiveBoxArrowDown,
     }),
   ],
 })
@@ -81,9 +77,51 @@ export class MainComponent {
   ];
   navItems: NavItem[] = [
     {
-      label: 'Dashboard',
-      path: '/dashboard',
-      icon: 'heroHome',
+      label: 'Registrations',
+      path: '/registrations',
+      icon: 'heroDocumentText',
+      roles: ['admin'],
+    },
+    {
+      label: 'Accounts',
+      path: '/accounts',
+      icon: 'heroCreditCard',
+      roles: ['admin'],
+    },
+    {
+      label: 'Loan Request',
+      path: '/loans',
+      icon: 'heroDocumentCurrencyDollar',
+      roles: ['admin'],
+    },
+    {
+      label: 'Reports',
+      path: '/reports',
+      icon: 'heroChartBar',
+      roles: ['admin'],
+    },
+    {
+      label: 'Profile',
+      path: '/profile',
+      icon: 'heroUserCircle',
+      roles: ['admin'],
+    },
+    {
+      label: 'Bank Transfer',
+      path: '/bank-transfer',
+      icon: 'heroDocumentCurrencyDollar',
+      roles: ['admin'],
+    },
+    {
+      label: 'Loan Application',
+      path: '/application',
+      icon: 'heroDocumentCurrencyDollar',
+      roles: ['admin'],
+    },
+    {
+      label: 'Transaction',
+      path: '/transaction',
+      icon: 'heroBanknotes',
       roles: ['admin'],
     },
   ];
@@ -91,9 +129,9 @@ export class MainComponent {
   user = {
     id: 1,
     name: 'John Doe',
-    account_type: 'admin', 
+    account_type: 'admin',
   };
-  
+
   async ngOnInit() {
     themeChange(false);
 

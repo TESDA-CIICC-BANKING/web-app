@@ -1,0 +1,149 @@
+<div class="overflow-x-auto">
+  <table
+    class="table w-full table-zebra table-compact min-w-[900px]"
+    role="grid"
+    [attr.aria-label]="ariaLabel || 'Data table'"
+  >
+    <thead>
+      <tr>
+        <th scope="col" class="whitespace-nowrap px-4 py-3 text-left font-semibold">#</th>
+        <th
+          *ngFor="let col of columns; trackBy: trackByHeader"
+          [class]="col.class || 'whitespace-nowrap px-4 py-3 text-left font-semibold'"
+        >
+          {{ col.header }}
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr
+        *ngFor="let item of items; let i = index; trackBy: trackByRow"
+        tabindex="0"
+        (click)="onRowClick(item, i)"
+        class="focus-within:ring-2 focus-within:ring-indigo-500"
+      >
+        <td class="px-4 py-3 font-medium">{{ i + 1 }}</td>
+
+        <ng-container *ngFor="let col of columns; trackBy: trackByHeader">
+          <ng-container *ngIf="col.key && templateMap.get(col.key) as tpl; else defaultCell">
+            <ng-container
+              *ngTemplateOutlet="
+                tpl;
+                context: { $implicit: item, value: col.key ? item[col.key] : null, index: i }
+              "
+            >
+            </ng-container>
+          </ng-container>
+
+          <ng-template #defaultCell>
+            <td class="px-4 py-3" [class]="col.class">
+              <ng-container
+                [ngSwitch]="
+                  col.type ||
+                  (col.key === 'created_at' || col.key === 'updated_at' ? 'date' : 'text')
+                "
+              >
+                <ng-container *ngSwitchCase="'date'">
+                  {{ item?.[col.key!] | date:(col.dateFormat || 'MMM d, y'):(col.timezone ||
+                                    'Asia/Manila') }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'dateTime'">
+                  {{ item?.[col.key!] | date:(col.dateFormat || 'MMM d, y, h:mm a'):(col.timezone || 'Asia/Manila') }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'fullDate'">
+                  {{ item?.[col.key!] | date:(col.dateFormat || 'fullDate'):(col.timezone ||
+                                    'Asia/Manila') }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'shortTime'">
+                  {{ item?.[col.key!] | date:(col.dateFormat || 'shortTime'):(col.timezone ||
+                                    'Asia/Manila') }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'medium'">
+                  {{ item?.[col.key!] | date:(col.dateFormat || 'medium'):(col.timezone ||
+                                    'Asia/Manila') }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'currency'">
+                  {{ item?.[col.key!] | currency:'PHP':'symbol-narrow':'1.2-2':'en-PH' }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'number'">
+                  {{ item?.[col.key!] | number:(col.digits || '1.0-2') }}
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'strong'">
+                  <p class="font-semibold">
+                    {{ col.key ? (item?.[col.key] ?? '—') : '—' }}
+                  </p>
+                </ng-container>
+
+                <ng-container *ngSwitchDefault>
+                  {{ col.key ? (item?.[col.key] ?? '—') : '—' }}
+                </ng-container>
+              </ng-container>
+            </td>
+          </ng-template>
+        </ng-container>
+      </tr>
+      <tr *ngIf="!items?.length">
+        <td class="px-4 py-3 text-center text-sm text-gray-500" [attr.colspan]="columns.length + 1">
+          No data
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="join mt-4 flex flex-wrap justify-start" *ngIf="totalPages > 1">
+    <button
+      class="join-item btn btn-sm btn-primary"
+      [disabled]="page === 1"
+      (click)="changePage(1)"
+    >
+      First
+    </button>
+
+    <button
+      class="join-item btn btn-sm btn-primary"
+      [disabled]="page === 1"
+      (click)="changePage(page - 1)"
+    >
+      Previous
+    </button>
+
+    <ng-container *ngFor="let p of paginationRange">
+      <button
+        class="join-item btn btn-sm btn-primary"
+        [class.btn-active]="p === page"
+        [disabled]="p === '...'"
+        (click)="isNumber(p) && changePage(p)"
+      >
+        {{ p }}
+      </button>
+    </ng-container>
+
+    <button
+      class="join-item btn btn-sm btn-primary"
+      [disabled]="page === totalPages"
+      (click)="changePage(page + 1)"
+    >
+      Next
+    </button>
+
+    <button
+      class="join-item btn btn-sm btn-primary"
+      [disabled]="page === totalPages"
+      (click)="changePage(totalPages)"
+    >
+      Last
+    </button>
+  </div>
+
+  <div class="mt-2" *ngIf="totalRecords">
+    <p>{{ totalRecords }} total entries</p>
+  </div>
+</div>
