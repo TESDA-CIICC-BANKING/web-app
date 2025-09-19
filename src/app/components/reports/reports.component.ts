@@ -1,9 +1,5 @@
 import { Component } from '@angular/core';
-import {
-  AppCellTemplateDirective,
-  TableComponent,
-  TableColumn,
-} from '../../layouts/table/table.component';
+import { TableComponent, TableColumn, AppCellTemplateDirective } from '../../layouts/table/table.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
@@ -14,6 +10,7 @@ import { CommonModule } from '@angular/common';
     ReactiveFormsModule,
     CommonModule,
     FormsModule,
+    AppCellTemplateDirective,
   ],
   templateUrl: './reports.component.html',
   styleUrl: './reports.component.css',
@@ -27,6 +24,7 @@ export class ReportsComponent {
   reports = [
     {
       transaction_num: '11001',
+      card_num: '0000100101',
       full_name: 'John Doe',
       email: 'john.doe@email.com',
       category: 'Deposit',
@@ -45,8 +43,8 @@ export class ReportsComponent {
 
   columns: TableColumn[] = [
     { header: 'Transaction #', key: 'transaction_num', type: 'strong' },
+    { header: 'Card #', key: 'card_num', type: 'strong' },
     { header: 'Full Name', key: 'full_name', type: 'strong' },
-    { header: 'Email', key: 'email', type: 'strong' },
     { header: 'Category', key: 'category', type: 'text' },
     { header: 'Amount', key: 'amount', type: 'currency' },
     { header: 'To', key: 'sent_to', type: 'text' },

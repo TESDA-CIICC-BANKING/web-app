@@ -18,10 +18,12 @@ import {
   heroBanknotes,
   heroDocumentCurrencyDollar,
   heroArchiveBoxArrowDown,
+  heroBuildingLibrary,
 } from '@ng-icons/heroicons/outline';
 
 @Component({
   selector: 'app-main',
+  standalone: true,
   imports: [RouterOutlet, RouterModule, FormsModule, CommonModule, NgIcon],
   templateUrl: './main.component.html',
   styleUrl: './main.component.css',
@@ -39,6 +41,7 @@ import {
       heroBanknotes,
       heroDocumentCurrencyDollar,
       heroArchiveBoxArrowDown,
+      heroBuildingLibrary,
     }),
   ],
 })
@@ -104,18 +107,6 @@ export class MainComponent {
       label: 'Profile',
       path: '/profile',
       icon: 'heroUserCircle',
-      roles: ['admin'],
-    },
-    {
-      label: 'Bank Transfer',
-      path: '/bank-transfer',
-      icon: 'heroDocumentCurrencyDollar',
-      roles: ['admin'],
-    },
-    {
-      label: 'Loan Application',
-      path: '/application',
-      icon: 'heroDocumentCurrencyDollar',
       roles: ['admin'],
     },
     {

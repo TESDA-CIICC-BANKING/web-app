@@ -64,6 +64,22 @@ export const routes: Routes = [
           ),
         // canActivate: [authGuard],
       },
+      {
+        path: 'loans',
+        loadComponent: () =>
+          import('./components/loan-requests/loan-requests.component').then(
+            (m) => m.LoanRequestsComponent
+          ),
+        // canActivate: [authGuard],
+      },
+      {
+        path: 'profile',
+        loadComponent: () =>
+          import('./components/profile/profile.component').then(
+            (m) => m.ProfileComponent
+          ),
+        // canActivate: [authGuard],
+      },
     ],
   },
   {

@@ -1,0 +1,129 @@
+<div class="border border-base-content/20 rounded-lg bg-base-100 px-6 py-10">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-base-content/80">My Profile</h1>
+  </div>
+
+  <!-- Bank Card -->
+  <div class="flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md mx-auto lg:mx-0">
+      <div class="card shadow-xl rounded-2xl flex justify-around p-10 text-white h-[280px]" style="background: rgb(0, 64, 96)">
+        <!-- Bank Logo -->
+        <div class="flex justify-between items-center mb-6">
+          <img src="/assets/ciicc-logo.png" alt="Bank Logo" class="h-10" />
+          <p class="text-sm tracking-wider">C I I C C BANK</p>
+        </div>
+
+        <!-- Card Number -->
+        <div class="mb-6">
+          <p class="text-sm opacity-80">Account Number</p>
+          <p class="text-2xl font-mono tracking-widest">1234 5678 9012</p>
+        </div>
+
+        <!-- Bottom Info -->
+        <div class="flex justify-between items-end">
+          <div>
+            <p class="text-xs opacity-80">Card Holder</p>
+            <p class="font-semibold">Juan Dela Cruz</p>
+          </div>
+          <div>
+            <p class="text-xs opacity-80">Balance</p>
+            <p class="font-bold text-lg">₱25,350.75</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Other Info Sections -->
+  <div class="space-y-8">
+    <!-- Contact -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Contact Information</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-500">Email</p>
+          <p class="font-medium">juan.delacruz@example.com</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Phone</p>
+          <p class="font-medium">0917 123 4567</p>
+        </div>
+        <div class="sm:col-span-2">
+          <p class="text-sm text-gray-500">Address</p>
+          <p class="font-medium">123 Mabini St., Quezon City, Philippines</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Info -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Personal Information</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-500">Date of Birth</p>
+          <p class="font-medium">Aug 15, 1995</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Gender</p>
+          <p class="font-medium">Male</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Nationality</p>
+          <p class="font-medium">Filipino</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employment -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Employment</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm text-gray-500">Occupation</p>
+          <p class="font-medium">Software Engineer</p>
+        </div>
+        <div>
+          <p class="text-sm text-gray-500">Employer</p>
+          <p class="font-medium">ABC Tech Solutions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="space-x-2 mt-6">
+    <button class="btn btn-md btn-primary" (click)="openModalBankTransfer()">Bank Transfer</button>
+    <button class="btn btn-md btn-success">Deposit</button>
+    <button class="btn btn-md btn-secondary">Loan</button>
+  </div>
+</div>
+
+<dialog #bankTransferModal id="bank_transfer_modal" class="modal">
+  <div class="modal-box max-w-full sm:max-w-lg md:max-w-xl w-full">
+    <div class="space-y-4">
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Enter Amount (₱):</legend>
+        <input
+          class="input w-full"
+          id="amount"
+          type="number"
+          [(ngModel)]="transfer_amount"
+          placeholder="Enter amount"
+          min="20"
+        />
+        <p class="label">Enter the amount that you want to transfer.</p>
+      </fieldset>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="submit" class="btn btn-primary" [disabled]="loading" (click)="bankTransfer()">
+          {{ loading ? 'Continuing…' : 'Continue' }}
+        </button>
+        <button type="button" (click)="closeModalBankTransfer()" class="btn btn-neutral-content">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <form method="dialog" class="modal-backdrop">
+    <button>close</button>
+  </form>
+</dialog>
